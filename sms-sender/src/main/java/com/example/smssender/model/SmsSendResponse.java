@@ -1,6 +1,6 @@
 package com.example.smssender.model;
 
-public class SmsSenderResponse {
+public class SmsSendResponse {
 
     private String status;
     private String vendorStatus;

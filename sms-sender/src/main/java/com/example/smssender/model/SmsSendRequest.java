@@ -17,6 +17,12 @@ public class SmsSendRequest {
 
     }
 
+    public SmsSendRequest(String userId, String phoneNumber, String message) {
+        this.userId = userId;
+        this.phoneNumber = phoneNumber;
+        this.message = message;
+    }
+
     public String getUserId() {
         return userId;
     }
