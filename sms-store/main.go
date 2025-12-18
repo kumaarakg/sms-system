@@ -82,7 +82,7 @@ func getUserMessagesHandler(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer cancel()
 
-	filter := bson.M{"userId": userID}
+	filter := bson.M{"user_id": userID}
 
 	cursor, err := messagesColl.Find(ctx, filter)
 	if err != nil {
@@ -91,7 +91,7 @@ func getUserMessagesHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	defer cursor.Close(ctx)
 
-	var results []SmsEvent
+	results := []SmsEvent{}
 	for cursor.Next(ctx) {
 		var evt SmsEvent
 		if err := cursor.Decode(&evt); err != nil {
